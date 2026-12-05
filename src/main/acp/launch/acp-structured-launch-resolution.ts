@@ -45,6 +45,7 @@ import {
 } from './acp-structured-launch-skill-roots'
 import { linkedSkillsSection } from '../../native-chat/native-chat-skill-roots'
 import { noteManagedServerUse } from '../../node-runtime/managed-runtime-release'
+import type { AcpInstructionsLaunch } from './acp-instructions'
 import {
   acpInstructionsLaunchFields,
   acpInstructionsWithVisuals,
@@ -66,6 +67,7 @@ export function acpProcessEnvironment(
 export type AcpStructuredLaunch = StructuredAgentCommand &
   AcpInstructionsLaunchFields & {
     spec: AcpLaunchSpec
+    systemPrompt?: AcpInstructionsLaunch['systemPrompt']
     antigravityChatAuth?: AntigravityChatAuthConfig
     args: string[]
     cwd: string
@@ -302,6 +304,7 @@ export function acpStructuredLaunchPart(
         args: [...prefixArgs, ...args],
         fullAccess,
         ...acpInstructionsLaunchFields(instructions),
+        ...(instructions?.systemPrompt ? { systemPrompt: instructions.systemPrompt } : {}),
         ...(mcpServers.length > 0 ? { mcpServers } : {}),
         ...(toolsKey ? { toolsKey } : {}),
         // A token this app's tool relay issued for this run ends with it, so the agent does too.

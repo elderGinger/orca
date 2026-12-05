@@ -3,7 +3,7 @@ import { mkdir, readdir, readFile, unlink, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { resolve } from 'node:path'
 
-const release = 'schema-v1.21.0'
+const release = 'schema-v1.26.0'
 const legacyRelease = 'v0.11.6'
 const repository = 'https://github.com/agentclientprotocol/agent-client-protocol'
 const output = fileURLToPath(new URL('../../../src/main/acp/generated/', import.meta.url))
@@ -14,7 +14,7 @@ const checkOnline = process.argv.includes('--check-online')
 const check = checkOnline || process.argv.includes('--check')
 const definitions = {}
 const inputs = {
-  schema: '7f77702b34e0a0558e77220e9007bf8ee161a976bb8ac5021aba1b7e7b2c5708',
+  schema: '97ba7e979ceca18e24f5e47cf2f38adfe28e03de268a0f22c124ab4c5660b7bd',
   legacy: 'b3cf8687d979c98c009f0fbcf8f0c237645b82ac2d2f0a3ebca683f963c3d581',
   license: 'f250d08cee4549b22b3b4aaaf3a743473336fd280316df5d0340717e5127a221'
 }

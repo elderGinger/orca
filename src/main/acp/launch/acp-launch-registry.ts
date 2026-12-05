@@ -43,10 +43,12 @@ import { MIMO_LAUNCH_SPEC } from '../../mimo/mimo-acp-launch-spec'
 import { GEMINI_LAUNCH_SPEC } from '../../gemini/gemini-acp-launch-spec'
 import { DROID_LAUNCH_SPEC } from '../../droid/droid-acp-launch-spec'
 import { QWEN_CODE_LAUNCH_SPEC } from '../../qwen-code/qwen-code-acp-launch-spec'
+import { QODER_CN_LAUNCH_SPEC } from '../../qoder/qoder-cn-acp-launch-spec'
 import { CLINE_LAUNCH_SPEC } from '../../cline/cline-acp-launch-spec'
 import { DEVIN_LAUNCH_SPEC } from '../../devin/devin-acp-launch-spec'
 import { CODEBUDDY_LAUNCH_SPEC } from '../../codebuddy/codebuddy-acp-launch-spec'
 import { DSH_LAUNCH_SPEC } from '../../dsh/dsh-acp-launch-spec'
+import { TRAE_ACP_LAUNCH_SPEC } from '../../trae/trae-acp-launch-spec'
 import type { AcpLaunchSpec } from './acp-launch-contract'
 import { OPENCODE_MINIMUM_VERSIONS, OPENCODE2_MINIMUM_VERSIONS } from './acp-minimum-versions'
 
@@ -176,6 +178,7 @@ const OMP_LAUNCH_SPEC: AcpLaunchSpec = {
 
 export const ACP_LAUNCH_SPECS: readonly AcpLaunchSpec[] = [
   GROK_LAUNCH_SPEC,
+  QODER_CN_LAUNCH_SPEC,
   OPENCODE_LAUNCH_SPEC,
   OPENCODE2_LAUNCH_SPEC,
   OMP_LAUNCH_SPEC,
@@ -195,7 +198,8 @@ export const ACP_LAUNCH_SPECS: readonly AcpLaunchSpec[] = [
   CLINE_LAUNCH_SPEC,
   DEVIN_LAUNCH_SPEC,
   CODEBUDDY_LAUNCH_SPEC,
-  DSH_LAUNCH_SPEC
+  DSH_LAUNCH_SPEC,
+  TRAE_ACP_LAUNCH_SPEC
 ]
 
 export function acpLaunchSpecFor(agent: string): AcpLaunchSpec | null {

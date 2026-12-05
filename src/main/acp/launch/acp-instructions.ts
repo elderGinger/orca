@@ -8,7 +8,7 @@ import { nativeChatScratchFolderName } from '../../native-chat/conversation-file
 import { nativeChatVisualsScratchNote } from '../../native-chat/conversation-files/native-chat-visuals-delivery'
 import { withOpenCodeInstructionsFile } from '../../opencode/opencode-inline-config'
 import type { AcpLaunchSpec } from './acp-launch-contract'
-import type { InitializeResponse } from '../generated/acp-protocol.generated'
+import type { InitializeResponse, SystemPrompt } from '../generated/acp-protocol.generated'
 import { acpAgentName } from '../session/acp-structured-agent-definitions'
 import { placeCursorOpeningRule } from '../../cursor/cursor-opening-rule'
 import { removeFolderContextFile, writeFolderContextFile } from './acp-folder-context-file'
@@ -33,6 +33,8 @@ export type AcpInstructionsLaunch = {
   takesSessionMeta?: (initialized: InitializeResponse) => boolean
   /** An agent that doesn't take `sessionMeta` starts without it instead of refusing to start. */
   sessionMetaOptional?: true
+  /** ACP's own `systemPrompt` on `session/new`, for agents that advertise `sessionCapabilities.systemPrompt`. */
+  systemPrompt?: SystemPrompt
   /** Runs around every `session/new` and `session/load` in the session's folder; returns what undoes it. */
   aroundSessionOpen?: (cwd: string) => Promise<() => Promise<void>>
   /** Removes what this launch wrote once its child has exited or the launch is abandoned. */
@@ -177,9 +179,15 @@ export const deliverKiroInstructions = keptWithSession(async ({ text }) => ({
   sessionMeta: { kiro: { steering: [{ name: 'orca', inclusion: 'always', content: text }] } }
 }))
 
-// Droid rebuilds its system prompt at every start from the file each launch passes.
-export const deliverDroidInstructions = givenEachStart(async ({ file }) => ({
+// Droid and Qoder rebuild their system prompt at every start from the file each launch passes.
+export const deliverAppendSystemPromptFileInstructions = givenEachStart(async ({ file }) => ({
   args: ['--append-system-prompt-file', await file()]
+}))
+
+// Trae takes ACP's own `systemPrompt` in append mode and keeps it with the session: a reopen, in a
+// new process too, keeps the text it began with (checked live on 0.218.0).
+export const deliverTraeInstructions = keptWithSession(async ({ text }) => ({
+  systemPrompt: { mode: 'append', content: [{ type: 'text', text }] }
 }))
 
 // Cursor reads its folder's rules once per process, at its first open, and keeps none with the

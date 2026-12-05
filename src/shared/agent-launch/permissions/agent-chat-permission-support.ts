@@ -52,10 +52,14 @@ export const NATIVE_CHAT_AGENTS = [
   'gemini',
   'droid',
   'qwen-code',
+  'qoder-cn',
   'cline',
+  // DSH asks over ACP; Orca answers under Full access and the person answers otherwise.
+  'dsh',
   'devin',
   'codebuddy',
-  'dsh'
+  // Trae's own modes: Auto has a reviewer approve safe requests; Full Access is bypass_permissions.
+  'trae'
 ] as const
 
 export type NativeChatAgent = (typeof NATIVE_CHAT_AGENTS)[number]
@@ -89,12 +93,16 @@ const AGENT_CHAT_PERMISSION_MODES_BY_AGENT: Record<
   gemini: ACP_CHAT_PERMISSION_MODES,
   // Qwen's own modes: Auto Edit approves edits, and Auto has a model approve what is safe.
   'qwen-code': CLAUDE_CHAT_PERMISSION_MODES,
+  // Qoder's own modes: Accept Edits, and Auto has a safety classifier approve what is safe.
+  'qoder-cn': CLAUDE_CHAT_PERMISSION_MODES,
   cline: ACP_CHAT_PERMISSION_MODES,
+  dsh: ACP_CHAT_PERMISSION_MODES,
   // Devin's own modes: Code approves edits, and Smart has a model approve what is safe.
   devin: CLAUDE_CHAT_PERMISSION_MODES,
   // CodeBuddy's own modes, as Claude Code's: Accept Edits, and Auto has a model review each action.
   codebuddy: CLAUDE_CHAT_PERMISSION_MODES,
-  dsh: ACP_CHAT_PERMISSION_MODES
+  // Trae offers no accept-edits mode: Auto is the reviewer that stands in for one.
+  trae: CODEX_CHAT_PERMISSION_MODES
 }
 
 export function isNativeChatAgent(agent: string): agent is NativeChatAgent {

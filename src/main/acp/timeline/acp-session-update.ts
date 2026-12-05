@@ -158,10 +158,16 @@ export function acpSessionUpdate(
     case 'session_info_update':
       // Options, commands and titles update outside the timeline.
       return []
+    case 'subagent_update':
+    case 'session_message':
+    case 'session_message_chunk':
+      // Subagents come from each agent's own tool calls, and Orca has no cross-session messages.
+      return []
     case 'plan_update':
     case 'plan_removed':
     case 'compaction_update':
     case 'compaction_summary_chunk':
+    case 'notice':
       return [{ type: 'provider.frame', frameKind: update.sessionUpdate, payload: update, ...join }]
   }
 }

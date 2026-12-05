@@ -31,6 +31,7 @@ import type { AcpStructuredOptions } from '../../options/acp-structured-options'
 import type { AcpStructuredPrompts } from '../../requests/acp-structured-prompts'
 import { acpSessionStartMeta } from '../../launch/acp-session-meta'
 import { withAcpSessionOpen } from '../../launch/acp-instructions'
+import { acpSessionStandingInstructions } from '../../launch/acp-standing-instructions'
 import type { AcpStructuredSessionAdapterDeps } from '../acp-structured-session-adapter-deps'
 import { AcpStructuredTurns } from '../../turns/acp-structured-turns'
 import type { AcpStructuredTurnsDeps } from '../../turns/acp-turn-dispatch-contract'
@@ -83,16 +84,11 @@ export async function initializeAcpStructuredSession(
   const initialized = await connection.initialize()
   assertStarting()
   observeAcpForkSupport(spec.agent, initialized)
-  const sessionMetaRefused = Boolean(
-    launch.sessionMeta && launch.takesSessionMeta && !launch.takesSessionMeta(initialized)
+  const { sessionMeta, sessionMetaRefused, systemPrompt } = acpSessionStandingInstructions(
+    launch,
+    initialized,
+    agentName
   )
-  if (sessionMetaRefused && !launch.sessionMetaOptional) {
-    const version = initialized.agentInfo?.version
-    throw new Error(
-      `${agentName}${version ? ` ${version}` : ''} cannot take this chat's standing instructions, so it did not start`
-    )
-  }
-  const sessionMeta = sessionMetaRefused ? undefined : launch.sessionMeta
   options.adoptInitialize(initialized)
   const meta = await spec.resolveSessionMeta?.({ initialized, cwd, env, signal: input.signal })
   assertStarting()
@@ -197,6 +193,7 @@ export async function initializeAcpStructuredSession(
         {
           cwd: launch.cwd,
           mcpServers: launch.mcpServers ?? [],
+          ...(systemPrompt ? { systemPrompt } : {}),
           ...acpSessionStartMeta(spec, meta, sessionMeta),
           ...setup
         },

@@ -89,6 +89,7 @@ export function structuredChatNamingDeps(
           'gemini',
           'droid',
           'qwen-code',
+          'qoder-cn',
           'cline',
           'devin',
           'codebuddy',

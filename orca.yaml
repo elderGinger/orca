@@ -2,3 +2,5 @@ scripts:
   setup: |
     node config/scripts/development/setup/run-internal-dev-setup.mjs
     pnpm install
+    # mobile/ has its own lockfile; dev checks and lint need it installed too.
+    pnpm -C mobile install --frozen-lockfile

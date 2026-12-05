@@ -43,7 +43,11 @@ describe('standing instructions on every start', () => {
       cline: true,
       devin: false,
       codebuddy: true,
-      dsh: true
+      dsh: true,
+      'qoder-cn': true,
+      // Trae takes ACP's `systemPrompt` but keeps it with the session, so a reopen keeps the text
+      // it began with rather than rebuilding it.
+      trae: false
     })
   })
 
