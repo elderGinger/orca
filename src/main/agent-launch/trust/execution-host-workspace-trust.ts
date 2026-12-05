@@ -9,6 +9,7 @@ import {
   markCodexProjectTrusted,
   markCopilotFolderTrusted,
   markCursorWorkspaceTrusted,
+  markFreehandWorkspaceTrusted,
   markKimiWorkspaceTrusted
 } from './agent-trust-presets'
 import { awaitAgentTrustWriteWithinDeadline } from './agent-trust-write-deadline'
@@ -56,7 +57,8 @@ export const AGENT_TRUST_INHERITS_FROM_A_HOME: Record<AgentTrustPreset, boolean>
   'qoder-cn': true,
   'qwen-code': true,
   antigravity: false,
-  kimi: false
+  kimi: false,
+  freehand: false
 }
 
 /** Exact-folder agents that load project config (Kimi: MCP servers) from a trusted home or root. */
@@ -72,7 +74,8 @@ export const AGENT_TRUST_KEYED_BY_START_FOLDER: Record<AgentTrustPreset, boolean
   'qoder-cn': false,
   'qwen-code': false,
   antigravity: false,
-  kimi: true
+  kimi: true,
+  freehand: false
 }
 
 // Claude stores resolved paths; resolve also collapses .. when realpath fails.
@@ -129,6 +132,8 @@ async function writePreset(
         storedPath,
         host.kimiHome || join(host.agentHome, '.kimi-code')
       )
+    case 'freehand':
+      return markFreehandWorkspaceTrusted(storedPath, host.agentHome, host.agentEnv)
   }
 }
 

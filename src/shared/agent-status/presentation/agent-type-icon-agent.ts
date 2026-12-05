@@ -49,6 +49,7 @@ const ICONABLE_AGENT_TYPES: Record<TerminalAgent, true> = {
   dsh: true,
   dsb: true,
   reasonix: true,
+  freehand: true,
   jcode: true
 }
 

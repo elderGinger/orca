@@ -25,7 +25,8 @@ const HEADLESS_ONE_SHOT_MATCHERS: Partial<
   zcode: isZCodeHeadlessOneShotCommand,
   dsh: isDshNonInteractiveCommand,
   dsb: isDsbHeadlessOneShotCommand,
-  reasonix: isReasonixHeadlessOneShotCommand
+  reasonix: isReasonixHeadlessOneShotCommand,
+  freehand: isPrintModeHeadlessOneShotCommand
 }
 
 export function isHeadlessOneShotAgentCommand(

@@ -51,6 +51,7 @@ export type TuiAgentConfig = {
     | 'copilot'
     | 'codex'
     | 'antigravity'
+    | 'freehand'
     | 'qoder'
     | 'qoder-cn'
     | 'qwen-code'

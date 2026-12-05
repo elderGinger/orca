@@ -190,10 +190,8 @@ const TUI_AGENT_CONFIG_SOURCE: Record<TuiAgent, TuiAgentConfigSource> = {
     detectCmd: 'amp',
     promptInjectionMode: 'stdin-after-start'
   },
-  kilo: {
-    detectCmd: 'kilo',
-    promptInjectionMode: 'stdin-after-start'
-  },
+  // prettier-ignore
+  kilo: { detectCmd: 'kilo', promptInjectionMode: 'stdin-after-start' },
   kiro: {
     // The installer ships kiro-cli; preserve kiro as the stored preference ID.
     detectCmd: 'kiro-cli',
@@ -201,10 +199,8 @@ const TUI_AGENT_CONFIG_SOURCE: Record<TuiAgent, TuiAgentConfigSource> = {
     launchCmd: 'kiro-cli chat --tui',
     promptInjectionMode: 'stdin-after-start'
   },
-  crush: {
-    detectCmd: 'crush',
-    promptInjectionMode: 'stdin-after-start'
-  },
+  // prettier-ignore
+  crush: { detectCmd: 'crush', promptInjectionMode: 'stdin-after-start' },
   aug: {
     // The package installs auggie; preserve aug as the stored preference ID.
     detectCmd: 'auggie',
@@ -338,7 +334,9 @@ const TUI_AGENT_CONFIG_SOURCE: Record<TuiAgent, TuiAgentConfigSource> = {
   jcode: { detectCmd: 'jcode', launchCmd: 'jcode', expectedProcess: 'jcode', promptInjectionMode: 'stdin-after-start', suppressOscColorQueryReplies: true },
   // Bare `reasonix` opens its interactive TUI; `-p`/`run` are headless one-shots.
   // prettier-ignore
-  reasonix: { detectCmd: 'reasonix', promptInjectionMode: 'stdin-after-start' }
+  reasonix: { detectCmd: 'reasonix', promptInjectionMode: 'stdin-after-start' },
+  // prettier-ignore
+  freehand: { detectCmd: 'freehand', promptInjectionMode: 'stdin-after-start', preflightTrust: 'freehand' }
 }
 
 export const TUI_AGENT_CONFIG: Record<TuiAgent, TuiAgentConfig> = Object.fromEntries(

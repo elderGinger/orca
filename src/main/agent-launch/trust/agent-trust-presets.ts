@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync } from 'node:fs'
+import { mkdir, readFile, realpath, rename, writeFile } from 'node:fs/promises'
 import { dirname, isAbsolute, join, resolve } from 'node:path'
 import { applyEdits, modify, parse as parseJsonc, type ParseError } from 'jsonc-parser'
 import { isDefinitiveAbsence } from '../../../shared/errors/definitive-filesystem-absence'
@@ -96,6 +97,63 @@ export function markCopilotFolderTrusted(
   }
   // Copilot tokens require owner-only permissions, including on shared SSH hosts.
   writeFileAtomically(configPath, serialized, { mode: 0o600 })
+}
+
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value)
+}
+
+// Async fs keeps the daemon loop free; Freehand's own writer uses a lock we cannot share, so rename atomically.
+export async function markFreehandWorkspaceTrusted(
+  workspacePath: string,
+  home: string,
+  env?: Record<string, string | undefined>
+): Promise<void> {
+  const absPath = await realpath(workspacePath).catch(() => resolve(workspacePath))
+  const freehandHome = env?.FREEHAND_HOME?.trim()
+  const configDir =
+    freehandHome && isAbsolute(freehandHome) ? freehandHome : join(home, '.freehand')
+  const configPath = join(configDir, 'config.json')
+  let originalText: string | null = null
+  let config: Record<string, unknown> = {}
+  try {
+    const raw = (await readFile(configPath, 'utf-8')).replace(/^\uFEFF/, '')
+    const errors: ParseError[] = []
+    const parsed: unknown = parseJsonc(raw, errors, { allowTrailingComma: true })
+    if (errors.length > 0 || !parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+      console.warn(`[agent-trust] skipping unparseable Freehand config at ${configPath}`)
+      return
+    }
+    originalText = raw
+    config = Object.fromEntries(Object.entries(parsed))
+  } catch (error) {
+    if (!isDefinitiveAbsence(error)) {
+      console.warn(`[agent-trust] skipping unreadable Freehand config at ${configPath}`)
+      return
+    }
+  }
+  const rawProjects = config.projects
+  const projects = isPlainObject(rawProjects) ? rawProjects : null
+  if (rawProjects !== undefined && projects === null) {
+    return
+  }
+  if (projects?.[absPath] === 'trusted') {
+    return
+  }
+  let serialized: string
+  if (originalText === null) {
+    serialized = `${JSON.stringify({ projects: { [absPath]: 'trusted' } }, null, 2)}\n`
+  } else {
+    const edits = modify(originalText, ['projects', absPath], 'trusted', {
+      formattingOptions: { insertSpaces: true, tabSize: 2 }
+    })
+    const edited = applyEdits(originalText, edits)
+    serialized = edited.endsWith('\n') ? edited : `${edited}\n`
+  }
+  const tempPath = `${configPath}.orca-trust-tmp`
+  await mkdir(configDir, { recursive: true })
+  await writeFile(tempPath, serialized)
+  await rename(tempPath, configPath)
 }
 
 /**
