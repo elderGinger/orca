@@ -38,10 +38,12 @@ export const FREEHAND_ACP_LAUNCH_SPEC: AcpLaunchSpec = {
       : [join(homePath, '.local', 'bin'), '/opt/homebrew/bin', '/usr/local/bin'],
   minimumVersions: ['0.1.2'],
   // Models come from a session's own config options; its listing session is deleted afterwards.
+  // Its options are the current model plus models.json, so list when the picker opens.
   modelDiscovery: {
     kind: 'session',
     listingNamesConfiguredModel: false,
     inPrivateFolder: true,
+    listsOnDemand: true,
     discardSession: discardFreehandListingSession
   },
   modelConfigFiles: ({ env, homePath }) => {
