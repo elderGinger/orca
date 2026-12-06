@@ -53,5 +53,7 @@ export const BOT_AGENTS_LISTING_LINKED_SKILLS: readonly string[] = [
   'devin',
   'codebuddy',
   'dsh',
-  'trae'
+  'trae',
+  // FreeHandTS reads its home's skills and the project's .agents/skills, not Orca's linked folder.
+  'freehand'
 ]
