@@ -13,6 +13,7 @@ import { registerRendererDocumentNavigation } from '../security/renderer-documen
 import { createLazyRendererRecoveryReloadWatchdog } from '../renderer-recovery/lazy-renderer-recovery-reload-watchdog'
 import { createRendererLaunchFailureBackoff } from '../renderer-recovery/renderer-launch-failure-backoff'
 import { trackRendererLivenessAtDeath } from '../renderer-recovery/renderer-liveness-at-death'
+import { installRendererUnresponsiveRecovery } from '../renderer-recovery/renderer-unresponsive-recovery'
 import { setUnreadDockBadgeCount } from '../../dock/unread-badge'
 
 export type MainWindowFocusLifecycle = {
@@ -213,6 +214,12 @@ export function installMainWindowFocusLifecycle(args: {
     }, launchRetryDelayMs ?? 250)
   }
   const rendererLiveness = trackRendererLivenessAtDeath(mainWindow)
+  // A wedged window can still run timers; only a native Reload breaks the user out.
+  const unresponsiveRecovery = installRendererUnresponsiveRecovery({
+    mainWindow,
+    isWindowClosing,
+    isQuitting: () => opts?.getIsQuitting?.() === true
+  })
   rendererWebContents.on('render-process-gone', (_event, details) => {
     const liveness = rendererLiveness.takeAtRendererGone()
     rendererProcessGone = true
@@ -250,6 +257,7 @@ export function installMainWindowFocusLifecycle(args: {
     resetAllFocus()
     clearRendererRecoveryTimer()
     recoveryReloadWatchdog.clear()
+    unresponsiveRecovery.dispose()
     editableContextMenu.dispose()
     ipcMain.removeListener(markdownFocusChannel, onMarkdownEditorFocused)
     ipcMain.removeListener(terminalInputFocusChannel, onTerminalInputFocused)

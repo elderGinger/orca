@@ -32744,5 +32744,12 @@
       "label": "{{distro}} on {{machine}}",
       "needsUpdate": "Update Orca on {{distro}} to open its projects here"
     }
+  },
+  "rendererUnresponsive": {
+    "reload": "Reload Window",
+    "wait": "Wait",
+    "title": "Orca window is not responding",
+    "message": "The Orca window stopped responding to clicks and keys.",
+    "detail": "Reload the window to restore it. Orca reopens your tabs, terminals and agent sessions after a reload."
   }
 }

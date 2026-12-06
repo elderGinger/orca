@@ -20,6 +20,7 @@ import { setReactCommitCascadeRendererSurface } from './diagnostics/react-commit
 import { installOsFileDropCancellationGuard } from './lib/files/drop/os-file-drop-cancellation-guard'
 import { installBodyOverlayAttributes } from './lib/overlay-interaction/body-overlay-attributes'
 import { useReduceVisualEffects } from './hooks/theme/use-reduce-visual-effects'
+import { useRadixBodyPointerEventsRecovery } from './app-shell/useRadixBodyPointerEventsRecovery'
 
 const disposeOsFileDropGuard = installOsFileDropCancellationGuard()
 import.meta.hot?.dispose(disposeOsFileDropGuard)
@@ -100,6 +101,7 @@ function PopoutSettingsSync(): null {
 
 function PopoutRoot(): React.JSX.Element {
   const t = useTranslate()
+  useRadixBodyPointerEventsRecovery()
   useEffect(() => {
     document.title = t('auto.main.window.dashboard.popout.window.title', 'Orca Agent Dashboard')
   }, [t])
