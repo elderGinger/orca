@@ -47,7 +47,9 @@ describe('standing instructions on every start', () => {
       'qoder-cn': true,
       // Trae takes ACP's `systemPrompt` but keeps it with the session, so a reopen keeps the text
       // it began with rather than rebuilding it.
-      trae: false
+      trae: false,
+      // Freehand's home AGENTS.md is rewritten for every start, reopens included.
+      freehand: true
     })
   })
 

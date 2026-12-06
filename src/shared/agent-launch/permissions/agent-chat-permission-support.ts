@@ -59,7 +59,9 @@ export const NATIVE_CHAT_AGENTS = [
   'devin',
   'codebuddy',
   // Trae's own modes: Auto has a reviewer approve safe requests; Full Access is bypass_permissions.
-  'trae'
+  'trae',
+  // Freehand asks no approvals, so its chats run with every tool it has.
+  'freehand'
 ] as const
 
 export type NativeChatAgent = (typeof NATIVE_CHAT_AGENTS)[number]
@@ -102,7 +104,9 @@ const AGENT_CHAT_PERMISSION_MODES_BY_AGENT: Record<
   // CodeBuddy's own modes, as Claude Code's: Accept Edits, and Auto has a model review each action.
   codebuddy: CLAUDE_CHAT_PERMISSION_MODES,
   // Trae offers no accept-edits mode: Auto is the reviewer that stands in for one.
-  trae: CODEX_CHAT_PERMISSION_MODES
+  trae: CODEX_CHAT_PERMISSION_MODES,
+  // FreeHand never asks, as in its terminal.
+  freehand: null
 }
 
 export function isNativeChatAgent(agent: string): agent is NativeChatAgent {

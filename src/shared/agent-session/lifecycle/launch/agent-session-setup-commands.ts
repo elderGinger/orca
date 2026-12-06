@@ -132,6 +132,12 @@ export const AGENT_SESSION_SETUP_COMMANDS = [
     loginCommand: ['dsh', 'web'],
     installCommand: 'npm install -g @deepseek-ai/dsh'
   },
+  // `freehandts login` saves an API key or signs in; chats read the same auth.json.
+  {
+    agent: 'freehand',
+    loginCommand: ['freehandts', 'login'],
+    installCommand: 'npm install -g freehandts'
+  },
   {
     agent: 'qoder-cn',
     loginCommand: ['qoderclicn', 'login'],

@@ -84,7 +84,7 @@ type AcpInstructionsLaunchInput = (input: {
   version: string | null
 }) => Promise<AcpInstructionsLaunch | null>
 
-const givenEachStart = (launch: AcpInstructionsLaunchInput): AcpInstructionsDelivery => ({
+export const givenEachStart = (launch: AcpInstructionsLaunchInput): AcpInstructionsDelivery => ({
   eachStart: true,
   launch
 })
@@ -335,7 +335,7 @@ export async function writeAcpInstructionsFolder(
 }
 
 /** Removes a tree, unlinking links and junctions rather than descending into them (#1083). */
-async function removeTreeKeepingLinkTargets(path: string): Promise<void> {
+export async function removeTreeKeepingLinkTargets(path: string): Promise<void> {
   const stats = await lstat(path).catch(() => null)
   if (!stats) {
     return

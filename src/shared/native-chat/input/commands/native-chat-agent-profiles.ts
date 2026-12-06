@@ -156,7 +156,9 @@ const NATIVE_CHAT_AGENT_PROFILES: Record<NativeChatAgent, NativeChatAgentProfile
     skillPrefix: '/',
     skillSourceOwner: 'trae',
     resumesOwnGoal: true
-  }
+  },
+  // Freehand reports its own skills as commands at rest, so no folder scan runs.
+  freehand: null
 }
 
 /** Whether `skill` under `source` reaches `profile`'s agent: shared roots unless the profile sets
