@@ -7,8 +7,9 @@ import { discardFreehandListingSession } from './freehand-listing-session-discar
 import { agentSessionSetupFor } from '../../shared/agent-session/lifecycle/launch/agent-session-setup-commands'
 import type { StructuredAgentSessionHistory } from '../native-chat/conversation-adoption/structured-agent-cli-conversations'
 
-// FreehandTS implements ACP v1 itself, so no dialect fixes; it never asks for approvals.
-const FREEHAND_ACP_DIALECT: AcpDialect = {}
+// FreehandTS implements ACP v1 itself, so no dialect fixes beyond effort menus: its session
+// reports one thought_level select, so the listing switches each model to prove that model's.
+const FREEHAND_ACP_DIALECT: AcpDialect = { probesModelEfforts: true }
 
 // Orca does not scan FreeHand's session store yet, so no terminal row maps onto a chat.
 const FREEHAND_SESSION_HISTORY: StructuredAgentSessionHistory = {
