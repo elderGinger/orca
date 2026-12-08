@@ -220,6 +220,9 @@ export function configureDevUserDataPath(isDev: boolean): void {
   }
 
   if (!isDev) {
+    if (isForkBundle()) {
+      app.setPath('userData', join(app.getPath('appData'), 'orca-fork'))
+    }
     return
   }
   const overrideUserDataPath = process.env.ORCA_DEV_USER_DATA_PATH
@@ -230,6 +233,11 @@ export function configureDevUserDataPath(isDev: boolean): void {
   }
   // Why: launches that bypass the dev runner still need a dev-only path, or they overwrite the packaged app's runtime pointer under userData and break the orca CLI.
   app.setPath('userData', join(app.getPath('appData'), 'orca-dev'))
+}
+
+/** The fork bundle ships a marker resource, so its relaunches never touch the official app's profile. */
+function isForkBundle(): boolean {
+  return app.isPackaged && existsSync(join(process.resourcesPath, 'orca-fork.marker'))
 }
 
 function areSameE2EHomePath(left: string, right: string): boolean {

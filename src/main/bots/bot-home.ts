@@ -103,6 +103,7 @@ export function botsRootFolder(paths: BotsRootPaths = currentBotsRootPaths()): s
   const standardProfiles = [
     join(paths.appData, 'orca'),
     join(paths.appData, 'orca-dev'),
+    join(paths.appData, 'orca-fork'),
     join(paths.home, '.orca'),
     ...(paths.xdgDataHome ? [join(paths.xdgDataHome, 'Orca')] : [])
   ].map(comparable)
