@@ -140,9 +140,10 @@ export const AGENT_SESSION_SETUP_COMMANDS = [
   },
   {
     agent: 'qoder-cn',
-    loginCommand: ['qoderclicn', 'login'],
-    installCommand: 'curl -fsSL https://static.qoder.com.cn/qoder-cli-cn/install.sh | bash',
-    windowsInstallScript: 'https://static.qoder.com.cn/qoder-cli-cn/install.ps1'
+    loginCommand: ['qoderclicn'],
+    slashCommand: '/login',
+    installCommand: 'curl -fsSL https://qoder.com.cn/install | bash',
+    windowsInstallScript: 'https://qoder.com.cn/install.ps1'
   },
   // An `agy` login signs in only chats on agy's own home (`system`); Orca's homes keep their own.
   {

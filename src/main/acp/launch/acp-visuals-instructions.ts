@@ -19,6 +19,7 @@ export type AcpInstructionsLaunchFields = Pick<
   | 'resumeSessionMeta'
   | 'takesSessionMeta'
   | 'sessionMetaOptional'
+  | 'systemPrompt'
   | 'aroundSessionOpen'
   | 'release'
 >
@@ -41,6 +42,7 @@ export function acpInstructionsLaunchFields(
           ...(instructions.sessionMetaOptional ? { sessionMetaOptional: true as const } : {})
         }
       : {}),
+    ...(instructions.systemPrompt ? { systemPrompt: instructions.systemPrompt } : {}),
     ...(instructions.aroundSessionOpen
       ? { aroundSessionOpen: instructions.aroundSessionOpen }
       : {}),
